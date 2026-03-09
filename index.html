@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abraham | Ciberseguridad & Hacking Ético</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Roboto:wght@300;700&display=swap');
+
+        :root {
+            --neon-green: #00ff41;
+            --dark-bg: #0d0d0d;
+            --panel-bg: rgba(0, 20, 0, 0.85);
+            --text-color: #e0e0e0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            color: var(--text-color);
+            font-family: 'Roboto', sans-serif;
+            overflow-x: hidden;
+            background-image: 
+                linear-gradient(rgba(0, 255, 65, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 255, 65, 0.03) 1px, transparent 1px);
+            background-size: 30px 30px;
+        }
+
+        /* Efecto de terminal */
+        .terminal-font {
+            font-family: 'Share Tech Mono', monospace;
+        }
+
+        /* Header / Nav */
+        header {
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--neon-green);
+            background: rgba(0,0,0,0.8);
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+            backdrop-filter: blur(5px);
+        }
+
+        .logo {
+            color: var(--neon-green);
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-shadow: 0 0 10px var(--neon-green);
+        }
+
+        .music-toggle {
+            cursor: pointer;
+            border: 1px solid var(--neon-green);
+            padding: 5px 15px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            transition: 0.3s;
+            background: transparent;
+            color: var(--neon-green);
+        }
+
+        .music-toggle:hover {
+            background: var(--neon-green);
+            color: black;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+            position: relative;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .hero h2 {
+            font-size: 1.5rem;
+            color: var(--neon-green);
+            margin-bottom: 30px;
+            min-height: 1.5em; /* Para evitar saltos */
+        }
+
+        .hero p {
+            max-width: 600px;
+            margin-bottom: 30px;
+            line-height: 1.6;
+            font-size: 1.1rem;
+        }
+
+        .cta-btn {
+            background: var(--neon-green);
+            color: black;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 2px;
+            box-shadow: 0 0 20px var(--neon-green);
+            transition: 0.3s;
+            text-transform: uppercase;
+            border: 2px solid var(--neon-green);
+        }
+
+        .cta-btn:hover {
+            background: transparent;
+            color: var(--neon-green);
+            box-shadow: 0 0 40px var(--neon-green);
+        }
+
+        /* Stats Section */
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            padding: 50px 10%;
+            background: #111;
+        }
+
+        .stat-card {
+            background: var(--panel-bg);
+            border: 1px solid var(--neon-green);
+            padding: 20px;
+            text-align: center;
+            border-radius: 5px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 2px;
+            background: var(--neon-green);
+            animation: scanline 2s linear infinite;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--neon-green);
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        /* Services Section */
+        .services {
+            padding: 50px 10%;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 40px;
+            color: var(--neon-green);
+            border-bottom: 1px dashed var(--neon-green);
+            display: inline-block;
+            padding-bottom: 10px;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .service-item {
+            background: rgba(255,255,255,0.05);
+            padding: 20px;
+            border-left: 3px solid var(--neon-green);
+        }
+
+        .service-item h3 {
+            margin-bottom: 10px;
+            color: white;
+        }
+
+        /* Contact Section */
+        .contact {
+            background: linear-gradient(0deg, #000 0%, #111 100%);
+            padding: 80px 20px;
+            text-align: center;
+        }
+
+        .phone-display {
+            font-size: 2.5rem;
+            color: white;
+            margin: 20px 0;
+            display: block;
+            text-decoration: none;
+            font-family: 'Share Tech Mono', monospace;
+        }
+
+        .phone-display:hover {
+            color: var(--neon-green);
+            text-shadow: 0 0 15px var(--neon-green);
+        }
+
+        /* Footer & Watermark */
+        footer {
+            text-align: center;
+            padding: 20px;
+            font-size: 0.8rem;
+            color: #666;
+            border-top: 1px solid #333;
+        }
+
+        .watermark {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 1.2rem;
+            color: rgba(0, 255, 65, 0.2);
+            pointer-events: none;
+            z-index: 999;
+            text-shadow: 0 0 5px rgba(0,255,65,0.5);
+        }
+
+        /* Animations */
+        @keyframes scanline {
+            0% { top: 0%; opacity: 0; }
+            50% { opacity: 1; }
+            100% { top: 100%; opacity: 0; }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2rem; }
+            .hero h2 { font-size: 1.2rem; }
+            .phone-display { font-size: 1.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Audio de fondo (Cyberpunk / Tensión) -->
+    <audio id="bgMusic" loop>
+        <source src="https://cdn.pixabay.com/download/audio/2022/03/10/audio_c8c8a73467.mp3?filename=cyberpunk-city-10895.mp3" type="audio/mpeg">
+    </audio>
+
+    <header>
+        <div class="logo terminal-font">&lt;ABRAHAM/&gt;</div>
+        <button class="music-toggle terminal-font" onclick="toggleMusic()">[ SISTEMA DE AUDIO: OFF ]</button>
+    </header>
+
+    <section class="hero">
+        <h1 class="terminal-font">Experto en Ciberseguridad & Hacking Ético 🇲🇽</h1>
+        <h2 id="typing-text"></h2>
+        <p>Resultados reales que protegen tu dinero y reputación. ¿Quieres dormir tranquilo sabiendo que tu negocio está protegido?</p>
+        <a href="tel:+522482923920" class="cta-btn terminal-font">BLINDAR MI EMPRESA AHORA</a>
+    </section>
+
+    <section class="stats-container">
+        <div class="stat-card">
+            <span class="stat-number terminal-font">+450</span>
+            <p>Vulnerabilidades críticas detectadas y corregidas</p>
+        </div>
+        <div class="stat-card">
+            <span class="stat-number terminal-font">65%</span>
+            <p>Riesgo de ataque reducido en promedio</p>
+        </div>
+        <div class="stat-card">
+            <span class="stat-number terminal-font">&lt; 4h</span>
+            <p>Tiempo de contención de brechas (Evité pérdidas +$500k USD)</p>
+        </div>
+    </section>
+
+    <section class="services">
+        <div style="text-align: center;">
+            <h2 class="section-title terminal-font">SERVICIOS DE DEFENSA</h2>
+        </div>
+        <div class="services-grid">
+            <div class="service-item terminal-font">
+                <h3>01. Pentesting Avanzado</h3>
+                <p>Simulamos ataques reales para encontrar tus puntos débiles antes que los criminales.</p>
+            </div>
+            <div class="service-item terminal-font">
+                <h3>02. Respuesta a Incidentes</h3>
+                <p>Atención inmediata 24/7. Si te hackean, entramos en acción al instante.</p>
+            </div>
+            <div class="service-item terminal-font">
+                <h3>03. Seguridad Cloud (AWS/Azure)</h3>
+                <p>Aseguramos tu infraestructura en la nube contra fugas de datos y accesos no autorizados.</p>
+            </div>
+            <div class="service-item terminal-font">
+                <h3>04. Cumplimiento Normativo</h3>
+                <p>ISO 27001, RGPD, PCI-DSS. Te ayudamos a cumplir la ley y evitar multas.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact">
+        <h2 class="terminal-font">¿NECESITAS PROTECCIÓN INMEDIATA?</h2>
+        <p>Disponible 24/7 – Atención 100% personalizada 🔒</p>
+        <a href="tel:+522482923920" class="phone-display">+52 248 292 3920</a>
+        <a href="https://wa.me/522482923920" class="cta-btn terminal-font" style="font-size: 1rem; padding: 10px 20px;">CONTACTAR POR WHATSAPP</a>
+    </section>
+
+    <footer>
+        <p class="terminal-font">© 2023 Abraham Security Systems. Todos los derechos reservados.</p>
+    </footer>
+
+    <div class="watermark terminal-font">ABRAHAM</div>
+
+    <script>
+        // Control de Música
+        const music = document.getElementById('bgMusic');
+        const musicBtn = document.querySelector('.music-toggle');
+        let isPlaying = false;
+
+        function toggleMusic() {
+            if (isPlaying) {
+                music.pause();
+                musicBtn.textContent = "[ SISTEMA DE AUDIO: OFF ]";
+            } else {
+                music.play();
+                musicBtn.textContent = "[ SISTEMA DE AUDIO: ON ]";
+            }
+            isPlaying = !isPlaying;
+        }
+
+        // Efecto de escritura tipo máquina de escribir para el H2
+        const textToType = "¡Blindamos tu empresa antes de que te hackeen!";
+        const typeWriterElement = document.getElementById('typing-text');
+        let i = 0;
+
+        function typeWriter() {
+            if (i < textToType.length) {
+                typeWriterElement.textContent += textToType.charAt(i);
+                i++;
+                setTimeout(typeWriter, 50); // Velocidad de escritura
+            } else {
+                // Efecto de parpadeo al final
+                typeWriterElement.style.borderRight = "none";
+            }
+        }
+
+        // Iniciar animación al cargar
+        window.onload = typeWriter;
+    </script>
+</body>
+</html>
